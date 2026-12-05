@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b32"><meta name="description" content="MY DAILY LIFE — Vijay Krishna">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MY DAILY LIFE</title>
+<style>
+:root{--navy:#101b32;--navy2:#1b2b49;--gold:#d9b66d;--cream:#f7f4ed;--ink:#18243a;--muted:#788397;--line:#e8e3d9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),#263958);color:white;padding:25px 20px 22px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;gap:13px}.logo{width:54px;height:54px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:var(--gold);font-size:23px;font-weight:800}
+h1{font-size:21px;margin:0;letter-spacing:.5px}header p{margin:3px 0 0;color:#d4dbea;font-size:12px;letter-spacing:1.2px}
+.date{margin-top:20px;color:#e8d6ac;font-size:13px}.greeting{font-size:23px;font-weight:700;margin-top:4px}
+nav{display:flex;gap:8px;padding:14px 14px 4px;overflow:auto}
+nav button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:9px 14px;white-space:nowrap;font-weight:650}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+main{padding:12px 14px 35px;max-width:760px;margin:auto}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 5px 18px #1b2b4908}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:13px}.big{font-size:28px;font-weight:800;color:var(--navy)}
+.progress{height:8px;background:#eeeae2;border-radius:20px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0ede7}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--navy)}.task.done .taskname{text-decoration:line-through;color:#9aa2ad}.emoji{font-size:21px;width:28px}
+h2{font-size:17px;margin:0 0 8px;color:var(--navy)}h3{font-size:14px;margin:0}
+input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);max-width:100%}
+button.primary{background:var(--navy);color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:700}
+button.secondary{background:#f2eee5;color:var(--navy);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:12px;color:var(--muted)}
+.subject{padding:13px 0;border-bottom:1px solid #eee}.subject:last-child{border:0}.pill{font-size:11px;background:#f5f0e4;padding:4px 8px;border-radius:20px;color:#80632c}
+.timer{font-size:44px;font-weight:800;letter-spacing:2px;text-align:center;padding:18px;color:var(--navy)}
+.smallbtn{padding:8px 10px!important;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:600px){main{padding-top:20px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#welcome{position:fixed;inset:0;z-index:99;background:linear-gradient(145deg,#101b32,#263958);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px}
+#welcome .mark{width:88px;height:88px;border:2px solid #d9b66d;border-radius:26px;display:grid;place-items:center;color:#d9b66d;font-size:35px;font-weight:850;margin-bottom:30px}
+#welcome .eyebrow{font-size:12px;letter-spacing:3px;color:#d9b66d}
+#welcome .welcome-title{font-size:27px;font-weight:750;margin:13px 0 25px}
+#welcome .day{font-size:19px;letter-spacing:4px;color:#d9b66d;font-weight:750}
+#welcome .date{font-size:27px;font-weight:750;color:#fff;margin-top:8px}
+#welcome .live-clock{font-size:42px;font-weight:800;letter-spacing:2px;color:#fff;margin-top:22px;font-variant-numeric:tabular-nums}
+#welcome .tagline{font-size:12px;letter-spacing:2px;color:#d9dfea;margin:28px 0}
+#enterApp{background:#d9b66d;color:#101b32;border:0;border-radius:13px;padding:14px 35px;font-weight:800;letter-spacing:1px}
+
+
+.week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.week-day{border:1px solid var(--line);border-radius:12px;padding:9px 2px;text-align:center;background:#fff;min-width:0}
+.week-day.today{background:var(--navy);color:#fff;border-color:var(--navy)}
+.week-day .dow{font-size:10px;color:var(--muted);font-weight:700}
+.week-day.today .dow{color:#d9b66d}
+.week-day .num{font-size:16px;font-weight:800;margin:4px 0}
+.week-day .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 auto}
+.week-day .week-pct{font-size:9px;color:var(--muted);margin-top:4px}
+.week-day.today .week-pct{color:#e8d6ac}
+
+</style></head>
+<body>
+
+<div id="welcome">
+  <div class="mark">VK</div>
+  <div class="eyebrow">MY DAILY LIFE</div>
+  <div class="welcome-title">WELCOME, VIJAY KRISHNA</div>
+  <div class="day" id="welcomeDay">SUNDAY</div>
+  <div class="date" id="welcomeDate">06 DECEMBER 2026</div>
+  <div class="live-clock" id="welcomeClock">00:00:00</div>
+  <div class="tagline">MAKE TODAY COUNT ✨</div>
+  <button id="enterApp">GET STARTED</button>
+</div>
+
+<header><div class="top"><div class="logo">VK</div><div><h1>MY DAILY LIFE</h1><p>PLAN · FOCUS · GROW</p></div></div><div class="date" id="today"></div><div class="greeting">Welcome, Vijay Krishna</div></header>
+<nav><button class="active" data-tab="home">Today</button><button data-tab="attendance">Attendance</button><button data-tab="study">Study Mode</button></nav>
+<main>
+<section id="home" class="panel active">
+ <div class="grid"><div class="card"><div class="muted">Today's progress</div><div class="big" id="percent">0%</div><div class="progress"><span id="bar"></span></div></div><div class="card"><div class="muted">Tasks completed</div><div class="big" id="counts">0 / 11</div><div class="muted">Small steps, every day.</div></div></div>
+ 
+ <div class="card"><div class="row"><h2>This week</h2><span class="pill">Daily progress</span></div><div class="week-strip" id="weekStrip"></div><p class="muted" id="weekNote" style="margin:10px 0 0">Your weekly activity at a glance.</p></div>
+
+ <div class="card"><div class="row"><h2>Daily routine</h2><span class="pill">Reusable template</span></div><div id="tasks"></div></div>
+ <div class="muted">Your checklist is saved on this device. Notifications need permission and hosting over HTTPS.</div>
+</section>
+<section id="attendance" class="panel">
+ <div class="card"><div class="row"><h2>Attendance tracker</h2><span class="pill">Target 75%</span></div><p class="muted">Record theory/classes and clinical postings separately. OD counts as attended; leave is excluded.</p>
+ <div class="field"><label>Subject</label><select id="subject"></select></div><div class="grid"><div class="field"><label>Session type</label><select id="kind"><option>Theory</option><option>Clinical Posting</option></select></div><div class="field"><label>Status</label><select id="status"><option>Present</option><option>Absent</option><option>OD</option><option>Leave</option></select></div></div>
+ <button class="primary" id="record">Save today's record</button><div id="attmsg" class="muted" style="margin-top:9px"></div></div>
+ <div class="card"><h2>Subject summary</h2><div id="summary"></div></div>
+</section>
+<section id="study" class="panel">
+ <div class="card"><div class="row"><h2>MY STUDY MODE</h2><span class="pill">Library · 5:00–7:30 PM</span></div>
+ <div class="field"><label>Subject</label><select id="studySubject"><option>Pathology</option><option>Pharmacology</option><option>Microbiology</option><option>Surgery</option><option>SPM</option><option>OBG</option><option>General Medicine</option></select></div>
+ <div class="timer" id="clock">00:00:00</div><div class="row"><button class="primary" id="start">START STUDY</button><button class="secondary" id="pause">Pause</button><button class="secondary" id="stop">Stop & save</button></div><p class="muted" id="studymsg">Timer starts only when you press START STUDY. Paused time is not counted.</p></div>
+ <div class="card"><h2>Study sessions</h2><div id="sessions" class="muted">No saved sessions yet.</div></div>
+</section>
+</main><footer>MY DAILY LIFE · Vijay Krishna · Your data stays in this browser</footer>
+<script>
+
+const now = new Date();
+document.getElementById("welcomeDay").textContent = now.toLocaleDateString(undefined,{weekday:"long"}).toUpperCase();
+document.getElementById("welcomeDate").textContent = now.toLocaleDateString(undefined,{day:"2-digit",month:"long",year:"numeric"}).toUpperCase();
+document.getElementById("enterApp").addEventListener("click",()=>{document.getElementById("welcome").style.display="none";});
+function updateWelcomeClock(){
+  document.getElementById("welcomeClock").textContent = new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+}
+updateWelcomeClock();
+setInterval(updateWelcomeClock,1000);
+
+
+const routine=[
+["🌅","7:00 AM","Wake up"],["🏫","8:00–9:00 AM","Class"],["🍳","9:00–9:30 AM","Breakfast"],["🩺","9:30 AM–12:00 PM","Clinical postings"],["🍱","12:00–1:00 PM","Lunch break"],["📚","1:00–4:00 PM","Class"],["☕","4:00–5:00 PM","Rest / friends"],["📖","5:00–7:30 PM","Library"],["🎬","7:30–8:30 PM","Content creation"],["🍽️","Until 9:00 PM","Dinner"],["🎥","10:00 PM–12:00 AM","Editing"]];
+const subjects=["Pathology","Microbiology","Pharmacology","Surgery","SPM","OBG","General Medicine"];
+const key=()=>new Date().toISOString().slice(0,10);
+let tasks=JSON.parse(localStorage.getItem("mdl_tasks")||"{}"), attendance=JSON.parse(localStorage.getItem("mdl_att")||"[]"), sessions=JSON.parse(localStorage.getItem("mdl_sessions")||"[]");
+document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function dateKey(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
+function renderWeek(){
+ const now=new Date(), start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));
+ const labels=["MON","TUE","WED","THU","FRI","SAT","SUN"];
+ const strip=document.getElementById("weekStrip");
+ strip.innerHTML=labels.map((label,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);const k=dateKey(d),done=(tasks[k]||[]).filter(Boolean).length,pct=Math.round(done/11*100),isToday=k===dateKey(now);return `<div class="week-day ${isToday?'today':''}"><div class="dow">${label}</div><div class="num">${d.getDate()}</div><div class="dot" style="opacity:${done?1:0.15}"></div><div class="week-pct">${pct}%</div></div>`}).join("");
+ const total=Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return (tasks[dateKey(d)]||[]).filter(Boolean).length}).reduce((a,b)=>a+b,0);
+ document.getElementById("weekNote").textContent=`${total} of 77 routine tasks completed this week.`;
+}
+
+function renderTasks(){let today=tasks[key()]||[];document.getElementById("tasks").innerHTML=routine.map((t,i)=>`<label class="task ${today[i]?'done':''}"><input type="checkbox" data-i="${i}" ${today[i]?'checked':''}><span class="emoji">${t[0]}</span><span style="flex:1"><span class="taskname"><b>${t[2]}</b></span><div class="muted">${t[1]}</div></span></label>`).join("");document.querySelectorAll("#tasks input").forEach(el=>el.onchange=()=>{let a=tasks[key()]||Array(11).fill(false);a[+el.dataset.i]=el.checked;tasks[key()]=a;localStorage.setItem("mdl_tasks",JSON.stringify(tasks));renderTasks();renderWeek()});let n=today.filter(Boolean).length;document.getElementById("percent").textContent=Math.round(n/11*100)+"%";document.getElementById("counts").textContent=n+" / 11";document.getElementById("bar").style.width=n/11*100+"%"}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+document.getElementById("subject").innerHTML=subjects.map(s=>`<option>${s}</option>`).join("");
+function renderAtt(){document.getElementById("summary").innerHTML=subjects.map(s=>{let arr=attendance.filter(x=>x.subject===s);let part=k=>{let a=arr.filter(x=>x.kind===k&&x.status!=="Leave"),p=a.filter(x=>x.status!=="Absent").length;return {p,n:a.length,pc:a.length?Math.round(p/a.length*100):0}};let t=part("Theory"),c=part("Clinical Posting");return `<div class="subject"><b>${s}</b><div class="muted">Theory: ${t.p}/${t.n} (${t.pc}%) · Clinical: ${c.p}/${c.n} (${c.pc}%)</div><div class="progress"><span style="width:${Math.min(100,(t.n+c.n)?(t.p+c.p)/(t.n+c.n)*100:0)}%"></span></div></div>`}).join("")}
+document.getElementById("record").onclick=()=>{attendance.push({date:key(),subject:document.getElementById("subject").value,kind:document.getElementById("kind").value,status:document.getElementById("status").value});localStorage.setItem("mdl_att",JSON.stringify(attendance));document.getElementById("attmsg").textContent="Saved for "+key()+".";renderAtt()};
+let elapsed=0,started=0,tick=null;const clock=document.getElementById("clock");function paint(){let s=elapsed+(started?Math.floor((Date.now()-started)/1000):0);clock.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")}
+document.getElementById("start").onclick=()=>{if(!started){started=Date.now();tick=setInterval(paint,500);document.getElementById("studymsg").textContent="Study session running."}};
+document.getElementById("pause").onclick=()=>{if(started){elapsed+=Math.floor((Date.now()-started)/1000);started=0;clearInterval(tick);paint();document.getElementById("studymsg").textContent="Paused. Break time is excluded."}};
+document.getElementById("stop").onclick=()=>{if(started){elapsed+=Math.floor((Date.now()-started)/1000);started=0;clearInterval(tick)}if(elapsed>0){sessions.unshift({date:key(),subject:document.getElementById("studySubject").value,seconds:elapsed});localStorage.setItem("mdl_sessions",JSON.stringify(sessions));elapsed=0;paint();renderSessions();document.getElementById("studymsg").textContent="Session saved. Well done!"}};
+function renderSessions(){document.getElementById("sessions").innerHTML=sessions.length?sessions.slice(0,15).map(s=>`${s.date} · ${s.subject} · ${Math.floor(s.seconds/60)} min`).join("<br>"):"No saved sessions yet."}
+renderTasks();renderWeek();renderAtt();renderSessions();paint();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
