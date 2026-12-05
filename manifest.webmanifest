@@ -1,0 +1,17 @@
+{
+  "name": "MY DAILY LIFE",
+  "short_name": "MY DAILY LIFE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ed",
+  "theme_color": "#101b32",
+  "description": "Vijay Krishna's daily planner and MBBS tracker",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
